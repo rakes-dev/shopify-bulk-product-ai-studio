@@ -25,7 +25,7 @@ export interface ProductFolder {
   category: string; // e.g. "Apparel & Accessories > Handbags, Wallets & Cases > Handbags"
   shopifyCategoryId?: string; // Official Shopify Taxonomy Category GID/ID if mapped
   productType: string; // e.g. "Handbag"
-  vendor: 'Madhues' | (string & {}); // defaults to 'Madhues'
+  vendor: string;
   tags: string[];
   trendingKeywords: string[];
   sku: string;
@@ -183,7 +183,7 @@ export interface AiEngineConfig {
   lmStudioModel: string;
   // Custom Prompts / Preferences
   tone: 'professional' | 'luxurious' | 'trendy' | 'minimalist' | 'seo-aggressive';
-  defaultVendor: string; // 'Madhues'
+  defaultVendor: string;
   skuPrefix: string;
   skuPattern: string; // e.g. "{CAT}-{NUM}" or "{VENDOR}-{BRAND}-{NUM}"
   includeHtmlFormatting: boolean;

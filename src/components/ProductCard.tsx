@@ -311,8 +311,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
         {/* Publishing Defaults Badges */}
         <div className="flex items-center justify-between text-[10px] text-slate-400 font-mono px-2 py-1 bg-[#141418] rounded-md border border-slate-800/80">
-          <span className="text-emerald-400 font-semibold truncate max-w-[80px]" title={`Vendor: ${product.vendor || 'Madhues'}`}>
-            @{product.vendor || 'Madhues'}
+          <span className="text-emerald-400 font-semibold truncate max-w-[80px]" title={`Vendor: ${product.vendor || ''}`}>
+            @{product.vendor || ''}
           </span>
           <span title="Inventory Quantity">Qty: {product.inventoryQuantity !== undefined ? product.inventoryQuantity : 1}</span>
           <span className="text-emerald-400/90 font-sans font-medium" title="Variant Inventory Policy: Continue selling when out of stock">

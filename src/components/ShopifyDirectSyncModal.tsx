@@ -38,7 +38,7 @@ export const ShopifyDirectSyncModal: React.FC<ShopifyDirectSyncModalProps> = ({
     chargesTax: false,
   });
 
-  const [defaultVendor, setDefaultVendor] = useState('Madhues');
+  const [defaultVendor, setDefaultVendor] = useState('');
   const [chargesTax, setChargesTax] = useState(false);
   const [defaultQty, setDefaultQty] = useState(1);
   const [defaultInventoryPolicy, setDefaultInventoryPolicy] = useState<'continue' | 'deny'>('continue');
@@ -137,7 +137,7 @@ export const ShopifyDirectSyncModal: React.FC<ShopifyDirectSyncModalProps> = ({
 
         const productPayload = {
           ...p,
-          vendor: p.vendor || defaultVendor || 'Madhues',
+          vendor: p.vendor || defaultVendor,
           inventoryQuantity: p.inventoryQuantity !== undefined ? p.inventoryQuantity : defaultQty,
           inventoryPolicy: p.inventoryPolicy || defaultInventoryPolicy || 'continue', // Default allow out of stock
           chargesTax: p.chargesTax !== undefined ? p.chargesTax : chargesTax,
@@ -273,7 +273,7 @@ export const ShopifyDirectSyncModal: React.FC<ShopifyDirectSyncModalProps> = ({
               </div>
             )}
 
-            {/* Default Parameters (Vendor: madhues, Tax: no, Qty: 1, Channels: all) */}
+            {/* Default Parameters (Tax: no, Qty: 1, Channels: all) */}
             <div className="p-4 bg-[#141418] rounded-xl border border-slate-800/90 space-y-3">
               <span className="block text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5" />
@@ -289,10 +289,9 @@ export const ShopifyDirectSyncModal: React.FC<ShopifyDirectSyncModalProps> = ({
                     type="text"
                     value={defaultVendor}
                     onChange={(e) => setDefaultVendor(e.target.value)}
-                    placeholder="Madhues"
+                    placeholder="Enter vendor"
                     className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-700 bg-[#18181B] text-slate-200 focus:outline-none focus:border-emerald-500"
                   />
-                  <span className="text-[10px] text-slate-500">Default: Madhues</span>
                 </div>
 
                 <div>

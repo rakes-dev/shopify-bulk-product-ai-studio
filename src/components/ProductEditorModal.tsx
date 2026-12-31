@@ -42,7 +42,7 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
     ...product,
     inventoryPolicy: product.inventoryPolicy || 'continue', // Default allow out-of-stock purchases
     publishedScope: product.publishedScope || 'global',
-    vendor: product.vendor || 'Madhues',
+    vendor: product.vendor || '',
     chargesTax: product.chargesTax ?? false,
     inventoryQuantity: product.inventoryQuantity !== undefined ? product.inventoryQuantity : 1,
   });
@@ -435,7 +435,6 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
                     onChange={(e) => setFormData({ ...formData, vendor: e.target.value })}
                     className="w-full px-3.5 py-2 text-xs rounded-lg border border-slate-700 bg-[#18181B] text-slate-200 focus:outline-none focus:border-emerald-500"
                   />
-                  <p className="text-[11px] text-slate-500 mt-1">Default: Madhues</p>
                 </div>
 
                 <div>

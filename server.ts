@@ -150,7 +150,6 @@ app.post("/api/analyze-gemini", async (req, res) => {
         );
 
     const tone = options.tone || "professional & high-converting";
-    const vendor = options.defaultVendor || "Madhues";
     const skuPrefix = options.skuPrefix || "";
     const userContext = (options.userContext || req.body.userContext || "").trim();
 
@@ -205,7 +204,7 @@ Requirements:
 7. SKU: Generate an intelligent inventory SKU format (e.g. "${skuPrefix ? skuPrefix + "-" : ""}HM-MUG-001" based on material, category, color, code).
 8. SEO Title: High-CTR title under 60 characters with key search terms.
 9. SEO Description: Compelling Google SERP meta description under 160 characters with a strong call-to-action.
-10. Estimated Price: Realistic USD retail price (number) and realistic compareAtPrice (approx 15-30% higher for discount display).
+10. Estimated Price: Realistic USD retail price (number). Do not generate a compare-at price.
 11. Images Alt Text & Renaming: For each image file listed above:
    - originalName: Must match the original file name
    - altText: Highly descriptive, accessibility-compliant alt text including product title, angle/view, and key attributes for Shopify SEO.
@@ -241,7 +240,6 @@ Requirements:
                 shortDescription: { type: Type.STRING },
                 category: { type: Type.STRING },
                 productType: { type: Type.STRING },
-                vendor: { type: Type.STRING },
                 tags: {
                   type: Type.ARRAY,
                   items: { type: Type.STRING },
@@ -252,7 +250,6 @@ Requirements:
                 },
                 sku: { type: Type.STRING },
                 price: { type: Type.NUMBER },
-                compareAtPrice: { type: Type.NUMBER },
                 seoTitle: { type: Type.STRING },
                 seoDescription: { type: Type.STRING },
                 images: {
@@ -307,17 +304,12 @@ Requirements:
     }
 
     if (successfulResult) {
-      if (!successfulResult.vendor) successfulResult.vendor = vendor;
+      delete successfulResult.vendor;
+      delete successfulResult.compareAtPrice;
       const numericPrice = Number(successfulResult.price);
       successfulResult.price = Number.isFinite(numericPrice) && numericPrice > 0
         ? numericPrice
         : Number(options.defaultPrice) || 39.99;
-      if (successfulResult.compareAtPrice !== undefined && successfulResult.compareAtPrice !== null) {
-        const numericCompare = Number(successfulResult.compareAtPrice);
-        successfulResult.compareAtPrice = Number.isFinite(numericCompare) && numericCompare > 0
-          ? numericCompare
-          : undefined;
-      }
 
       // Ensure every image from the folder has alt text & SEO filename
       const returnedImages = Array.isArray(successfulResult.images) ? successfulResult.images : [];
@@ -525,7 +517,7 @@ app.post("/api/shopify/push-product", async (req, res) => {
     }
 
     // Construct Shopify Product payload with:
-    // 1. Default vendor: "Madhues"
+    // 1. Optional vendor
     // 2. Charges tax: no (taxable: false)
     // 3. Inventory quantity: 1
     // 4. Variant Inventory policy: "continue" (Allow selling when out of stock: Default ALLOW)
@@ -535,7 +527,7 @@ app.post("/api/shopify/push-product", async (req, res) => {
       product: {
         title: product.title || product.folderName || "Handcrafted Product",
         body_html: product.descriptionHtml || `<p>${product.title || "Handcrafted Product"}</p>`,
-        vendor: product.vendor || "Madhues",
+        vendor: product.vendor || "",
         product_type: product.productType || product.category?.split(" > ").pop() || "General",
         tags: Array.isArray(product.tags) ? product.tags.join(", ") : (product.tags || "handmade, artisan"),
         status: isDraft ? "draft" : "active",

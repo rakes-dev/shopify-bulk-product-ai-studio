@@ -81,7 +81,7 @@ export function generateShopifyCsv(products: ProductFolder[]): string {
         handle, // Handle
         isFirstRow ? product.title : '', // Title
         isFirstRow ? product.descriptionHtml : '', // Body (HTML)
-        isFirstRow ? (product.vendor || 'Madhues') : '', // Vendor: default Madhues
+        isFirstRow ? (product.vendor || '') : '', // Vendor
         isFirstRow ? category : '', // Product Category
         isFirstRow ? (product.productType || 'General') : '', // Type
         isFirstRow ? tagsString : '', // Tags

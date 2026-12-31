@@ -124,7 +124,7 @@ const DEFAULT_AI_CONFIG: AiEngineConfig = {
   lmStudioEndpoint: 'http://localhost:1234/v1',
   lmStudioModel: 'default',
   tone: 'professional',
-  defaultVendor: 'Madhues',
+  defaultVendor: '',
   skuPrefix: 'SHOP',
   skuPattern: '{CAT}-{NUM}',
   includeHtmlFormatting: true,
@@ -249,8 +249,6 @@ export default function App() {
     });
 
     const numPrice = Number(result.price);
-    const numCompare = Number(result.compareAtPrice);
-
     return {
       ...p,
       title: result.title || p.title,
@@ -258,12 +256,12 @@ export default function App() {
       shortDescription: result.shortDescription || p.shortDescription,
       category: result.category || p.category,
       productType: result.productType || p.productType,
-      vendor: result.vendor || p.vendor,
+      vendor: p.vendor,
       tags: Array.isArray(result.tags) ? result.tags : p.tags,
       trendingKeywords: Array.isArray(result.trendingKeywords) ? result.trendingKeywords : p.trendingKeywords,
       sku: result.sku || p.sku,
       price: Number.isFinite(numPrice) && numPrice > 0 ? numPrice : p.price,
-      compareAtPrice: Number.isFinite(numCompare) && numCompare > 0 ? numCompare : p.compareAtPrice,
+      compareAtPrice: p.compareAtPrice,
       seoTitle: result.seoTitle || p.seoTitle,
       seoDescription: result.seoDescription || p.seoDescription,
       images: updatedImages,

@@ -327,7 +327,7 @@ export const ProductShopifyPreview: React.FC<ProductShopifyPreviewProps> = ({
                 {/* Vendor & Rating */}
                 <div className="flex items-center justify-between gap-2 mb-1.5">
                   <span className="text-xs font-bold uppercase tracking-wider text-emerald-400">
-                    {product.vendor || 'Madhues'}
+                    {product.vendor || ''}
                   </span>
                   <div className="flex items-center gap-1 text-amber-400 text-xs font-semibold">
                     <div className="flex items-center">

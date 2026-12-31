@@ -242,7 +242,6 @@ Return ONLY a valid JSON object with no extra text or markdown code fences:
   "trendingKeywords": ["keyword1", "keyword2", "keyword3"],
   "sku": "${config.skuPrefix ? config.skuPrefix + '-' : ''}PROD-001",
   "price": 39.99,
-  "compareAtPrice": 49.99,
   "seoTitle": "High CTR SEO title under 60 chars",
   "seoDescription": "Meta description under 160 chars",
   "images": [
@@ -468,7 +467,7 @@ ${contextParagraph}
     shortDescription,
     category,
     productType: detectedConcept || (isNumeric ? 'Handmade Item' : cleanName),
-    vendor: config.defaultVendor || 'Madhues',
+    vendor: config.defaultVendor || '',
     tags: baseTags,
     trendingKeywords: [
       (detectedConcept || cleanName).toLowerCase(),
@@ -478,7 +477,7 @@ ${contextParagraph}
     ],
     sku,
     price: Number(config.defaultPrice) || 39.99,
-    compareAtPrice: Math.round((Number(config.defaultPrice) || 39.99) * 1.25),
+    compareAtPrice: undefined,
     seoTitle: `${title} | Artisan Collection`.slice(0, 60),
     seoDescription: `Shop the ${title}. Handcrafted with premium materials, multi-angle studio photography, and guaranteed satisfaction. Fast shipping.`.slice(0, 160),
     images: imageResults,
@@ -548,14 +547,12 @@ function normalizeLocalResult(
   });
 
   const numPrice = Number(parsed.price);
-  const numCompare = Number(parsed.compareAtPrice);
-
   return {
     ...parsed,
     title,
-    vendor: parsed.vendor || config.defaultVendor || 'Madhues',
+    vendor: '',
     price: Number.isFinite(numPrice) && numPrice > 0 ? numPrice : Number(config.defaultPrice) || 39.99,
-    compareAtPrice: Number.isFinite(numCompare) && numCompare > 0 ? numCompare : undefined,
+    compareAtPrice: undefined,
     tags: Array.isArray(parsed.tags) ? parsed.tags : [],
     trendingKeywords: Array.isArray(parsed.trendingKeywords) ? parsed.trendingKeywords : [],
     images: completeImages,
