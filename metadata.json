@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Remix Shopify Bulk Product AI Studio",
+  "description": "AI-powered bulk product cataloging tool for Shopify. Upload nested image folders to auto-generate titles, HTML descriptions, official Shopify categories, trending tags, SEO metadata, smart SKUs, image alt text, and renamed assets with Gemini and Local AI models.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
