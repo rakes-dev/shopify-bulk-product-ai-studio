@@ -77,7 +77,7 @@ const applyContextToPendingProduct = (
       : '';
 
     if (MERCHANT_NOTE_REGEX.test(descriptionHtml)) {
-      descriptionHtml = descriptionHtml.replace(MERCHANT_NOTE_REGEX, noteHtml);
+      descriptionHtml = descriptionHtml.replace(MERCHANT_NOTE_REGEX, () => noteHtml);
     } else if (trimmed && descriptionHtml.includes('Ready for AI Vision cataloging.')) {
       descriptionHtml = `${descriptionHtml}${noteHtml}`;
     }
